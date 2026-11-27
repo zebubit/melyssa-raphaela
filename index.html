@@ -238,6 +238,23 @@ footer .copy a{color:var(--magenta)}
 .reelsec .seguir{display:inline-block;margin-top:34px}
 @media(max-width:760px){.reelsgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
 @media (prefers-reduced-motion:reduce){.lbox,.lbox::before,.lanc .eyebrow i{animation:none}}
+
+/* CLIPE */
+.clipe{padding:40px 0 30px;text-align:center}
+.clipe .eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--magenta);font-weight:600;margin-bottom:14px}
+.clipe h2{font-size:clamp(30px,4.6vw,54px);text-transform:uppercase;margin-bottom:10px}
+.clipe h2 em{color:var(--magenta);font-style:normal}
+.clipe .csub{color:var(--muted);font-size:16px;margin-bottom:30px}
+.cframe{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 40px 90px -30px rgba(255,45,135,.55),0 0 0 1px rgba(255,45,135,.35);cursor:pointer}
+.cframe img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.cframe:hover img{transform:scale(1.03)}
+.cframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cplay{position:absolute;top:50%;left:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:#FF0000;box-shadow:0 10px 40px rgba(255,0,0,.55);animation:cPulsa 1.8s ease-in-out infinite}
+.cplay::before{content:"";position:absolute;left:33px;top:26px;border-left:26px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
+@keyframes cPulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,0,0,.5)}50%{box-shadow:0 0 0 18px rgba(255,0,0,0)}}
+.cselo{position:absolute;top:18px;left:18px;padding:8px 14px;border-radius:999px;background:var(--magenta);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;box-shadow:0 6px 20px var(--glow)}
+.clipe .cyt{display:inline-block;margin-top:22px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.cplay{animation:none}}
 </style>
 </head>
 <body>
@@ -287,11 +304,39 @@ footer .copy a{color:var(--magenta)}
         <h2 class="display">Mais Interessante <em>Que Você</em></h2>
         <p class="lsub">O novo single da Melyssa, gravado ao vivo. Já está em todas as plataformas.</p>
         <a class="btn btn-pri" href="#" id="ouvirLanc" role="button">▸ Ouvir agora</a>
-        <div class="lplats"><a class="lp" href="https://open.spotify.com/track/2YTv1Qx2cyrpkoBwSVFszi" target="_blank" rel="noopener" style="--c:#1DB954"><i></i>Spotify</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342" target="_blank" rel="noopener" style="--c:#FA2D48"><i></i>Apple Music</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342&app=itunes" target="_blank" rel="noopener" style="--c:#D660F5"><i></i>iTunes · Baixar</a><a class="lp" href="https://www.deezer.com/track/4413319371" target="_blank" rel="noopener" style="--c:#A238FF"><i></i>Deezer</a><a class="lp" href="https://www.youtube.com/watch?v=Oq2mtc48PcE" target="_blank" rel="noopener" style="--c:#FF0000"><i></i>YouTube</a><a class="lp" href="https://music.youtube.com/watch?v=Oq2mtc48PcE" target="_blank" rel="noopener" style="--c:#FF4E45"><i></i>YouTube Music</a><a class="lp" href="https://music.amazon.com.br/search/Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#25D1DA"><i></i>Amazon Music</a><a class="lp" href="https://tidal.com/search?q=Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#FFFFFF"><i></i>Tidal</a></div>
+        <div class="lplats"><a class="lp" href="https://open.spotify.com/track/2YTv1Qx2cyrpkoBwSVFszi" target="_blank" rel="noopener" style="--c:#1DB954"><i></i>Spotify</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342" target="_blank" rel="noopener" style="--c:#FA2D48"><i></i>Apple Music</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342&app=itunes" target="_blank" rel="noopener" style="--c:#D660F5"><i></i>iTunes · Baixar</a><a class="lp" href="https://www.deezer.com/track/4413319371" target="_blank" rel="noopener" style="--c:#A238FF"><i></i>Deezer</a><a class="lp" href="https://www.youtube.com/watch?v=rmPtqKCqp3M" target="_blank" rel="noopener" style="--c:#FF0000"><i></i>YouTube · Clipe</a><a class="lp" href="https://music.youtube.com/watch?v=Oq2mtc48PcE" target="_blank" rel="noopener" style="--c:#FF4E45"><i></i>YouTube Music</a><a class="lp" href="https://music.amazon.com.br/search/Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#25D1DA"><i></i>Amazon Music</a><a class="lp" href="https://tidal.com/search?q=Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#FFFFFF"><i></i>Tidal</a></div>
       </div>
     </div>
   </div>
 </section>
+
+<section class="clipe" id="clipe">
+  <div class="wrap">
+    <div class="eyebrow reveal">Clipe oficial</div>
+    <h2 class="display reveal">A música mais esperada <em>do ano</em></h2>
+    <p class="csub reveal">Mais Interessante Que Você, agora com clipe no YouTube.</p>
+    <div class="cframe reveal" id="cframe" role="button" tabindex="0" aria-label="Assistir ao clipe Mais Interessante Que Você">
+      <img src="assets/clipe-poster.jpg" alt="Clipe Mais Interessante Que Você, de Melyssa Raphaela" width="1280" height="720" loading="lazy">
+      <span class="cselo" id="cselo">Clipe oficial</span>
+      <span class="cplay" aria-hidden="true"></span>
+    </div>
+    <a class="cyt" href="https://www.youtube.com/watch?v=rmPtqKCqp3M" target="_blank" rel="noopener">Assistir no YouTube e se inscrever no canal ›</a>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('cframe'), selo=document.getElementById('cselo');
+  // estreia: 27/11/2026 12h (Brasília)
+  if(Date.now()<Date.UTC(2026,10,27,15,0,0)) selo.textContent='Estreia hoje, 27/11 às 12h';
+  function abrir(){
+    var a=document.getElementById('audio'); if(a && !a.paused){ var m=document.getElementById('music'); if(m) m.click(); else a.pause(); }
+    f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/rmPtqKCqp3M?autoplay=1&rel=0" title="Clipe Mais Interessante Que Você" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    f.style.cursor='default'; f.removeEventListener('click',abrir);
+  }
+  f.addEventListener('click',abrir);
+  f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrir(); } });
+})();
+</script>
 
 <section class="now" id="agora">
   <div class="wrap grid">
