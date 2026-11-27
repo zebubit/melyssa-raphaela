@@ -202,6 +202,42 @@ footer .copy a{color:var(--magenta)}
 #lb .x{position:absolute;top:20px;right:26px;font-size:34px;color:var(--ink);cursor:pointer;line-height:1}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+
+/* LANÇAMENTO */
+.lanc{padding:110px 0 40px}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.lbox{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:48px;align-items:center;padding:36px;border-radius:32px;background:linear-gradient(150deg,rgba(255,45,135,.16),rgba(13,10,20,.9) 55%);border:1px solid rgba(255,45,135,.35);animation:lPulsa 2.4s ease-in-out infinite}
+.lbox::before{content:"";position:absolute;inset:-2px;border-radius:34px;padding:3px;background:conic-gradient(from var(--ang),transparent 0deg 250deg,rgba(255,45,135,.95) 290deg,#fff 320deg,#e7c98c 335deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lGira 2.8s linear infinite;pointer-events:none}
+@keyframes lGira{to{--ang:360deg}}
+@keyframes lPulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,45,135,.35)}50%{box-shadow:0 0 60px 4px rgba(255,45,135,.25)}}
+.lcapa{border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 0 2px rgba(231,201,140,.5)}
+.lcapa img{display:block;width:100%;height:auto;aspect-ratio:1}
+.lanc .eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#e7c98c;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lanc .eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--magenta);box-shadow:0 0 12px var(--magenta);animation:lVivo 1.6s ease-in-out infinite}
+@keyframes lVivo{50%{opacity:.3}}
+.lanc h2{font-size:clamp(34px,5vw,60px);line-height:1;text-transform:uppercase;margin-bottom:12px}
+.lanc h2 em{color:var(--magenta);font-style:normal}
+.lanc .lsub{color:var(--muted);font-size:16px;margin-bottom:24px}
+.lplats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.lp{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;transition:transform .2s,border-color .2s}
+.lp i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.lp:hover{transform:translateY(-2px);border-color:var(--c)}
+@media(max-width:860px){.lanc{padding:80px 0 20px}.lbox{grid-template-columns:1fr;gap:26px;padding:22px}.lcapa{max-width:360px;margin:0 auto}}
+/* REELS */
+.reelsec{padding:100px 0;text-align:center}
+.reelsec .eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--magenta);font-weight:600;margin-bottom:16px}
+.reelsec h2{font-size:clamp(30px,4.5vw,52px);text-transform:uppercase;margin-bottom:40px}
+.reelsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.reel{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel:hover img{transform:scale(1.05)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,6,12,.9))}
+.rplay{position:absolute;top:50%;left:50%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--magenta);box-shadow:0 8px 26px var(--glow)}
+.rplay::before{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.rt{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;color:#fff;font-weight:700;font-size:14px;text-align:left}
+.reelsec .seguir{display:inline-block;margin-top:34px}
+@media(max-width:760px){.reelsgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media (prefers-reduced-motion:reduce){.lbox,.lbox::before,.lanc .eyebrow i{animation:none}}
 </style>
 </head>
 <body>
@@ -241,6 +277,21 @@ footer .copy a{color:var(--magenta)}
   </div>
   <div class="scrollcue"><div class="mouse"></div><span>role</span></div>
 </header>
+
+<section class="lanc" id="lancamento">
+  <div class="wrap">
+    <div class="lbox reveal">
+      <div class="lcapa"><img src="assets/capa-mais-interessante.jpg" alt="Capa do single Mais Interessante Que Você, de Melyssa Raphaela" width="900" height="900"></div>
+      <div>
+        <div class="eyebrow"><i></i>Lançamento</div>
+        <h2 class="display">Mais Interessante <em>Que Você</em></h2>
+        <p class="lsub">O novo single da Melyssa, gravado ao vivo. Já está em todas as plataformas.</p>
+        <a class="btn btn-pri" href="#" id="ouvirLanc" role="button">▸ Ouvir agora</a>
+        <div class="lplats"><a class="lp" href="https://open.spotify.com/track/2YTv1Qx2cyrpkoBwSVFszi" target="_blank" rel="noopener" style="--c:#1DB954"><i></i>Spotify</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342" target="_blank" rel="noopener" style="--c:#FA2D48"><i></i>Apple Music</a><a class="lp" href="https://music.apple.com/br/album/mais-interessante-que-voce-ao-vivo/6834562341?i=6834562342&app=itunes" target="_blank" rel="noopener" style="--c:#D660F5"><i></i>iTunes · Baixar</a><a class="lp" href="https://www.deezer.com/track/4413319371" target="_blank" rel="noopener" style="--c:#A238FF"><i></i>Deezer</a><a class="lp" href="https://www.youtube.com/watch?v=Oq2mtc48PcE" target="_blank" rel="noopener" style="--c:#FF0000"><i></i>YouTube</a><a class="lp" href="https://music.youtube.com/watch?v=Oq2mtc48PcE" target="_blank" rel="noopener" style="--c:#FF4E45"><i></i>YouTube Music</a><a class="lp" href="https://music.amazon.com.br/search/Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#25D1DA"><i></i>Amazon Music</a><a class="lp" href="https://tidal.com/search?q=Melyssa%20Raphaela%20Mais%20Interessante%20Que%20Voc%C3%AA" target="_blank" rel="noopener" style="--c:#FFFFFF"><i></i>Tidal</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="now" id="agora">
   <div class="wrap grid">
@@ -330,6 +381,16 @@ footer .copy a{color:var(--magenta)}
   </div>
 </section>
 
+<section class="reelsec" id="reels">
+  <div class="wrap">
+    <div class="eyebrow reveal">No Instagram</div>
+    <h2 class="display reveal">Reels da Melyssa</h2>
+    <div class="reelsgrid reveal"><a class="reel" href="https://www.instagram.com/reel/DgNBEWvhVDE/" target="_blank" rel="noopener" aria-label="Assistir Reels: Com o Papai Noel"><img src="assets/reel-1.jpg" alt="Com o Papai Noel" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Com o Papai Noel</span></a><a class="reel" href="https://www.instagram.com/reel/DgLhYZJBbpC/" target="_blank" rel="noopener" aria-label="Assistir Reels: Continuar, eu vou trair"><img src="assets/reel-2.jpg" alt="Continuar, eu vou trair" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Continuar, eu vou trair</span></a><a class="reel" href="https://www.instagram.com/reel/DgJAuqihLR1/" target="_blank" rel="noopener" aria-label="Assistir Reels: No carro, cantando junto"><img src="assets/reel-3.jpg" alt="No carro, cantando junto" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">No carro, cantando junto</span></a><a class="reel" href="https://www.instagram.com/reel/DgGZsT1Bxg3/" target="_blank" rel="noopener" aria-label="Assistir Reels: Mais Interessante Que Você"><img src="assets/reel-4.jpg" alt="Mais Interessante Que Você" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Mais Interessante Que Você</span></a><a class="reel" href="https://www.instagram.com/reel/DgDtsIYCnWD/" target="_blank" rel="noopener" aria-label="Assistir Reels: Ao vivo de chapéu"><img src="assets/reel-5.jpg" alt="Ao vivo de chapéu" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Ao vivo de chapéu</span></a><a class="reel" href="https://www.instagram.com/reel/DfjKC9fiw7O/" target="_blank" rel="noopener" aria-label="Assistir Reels: Show com a banda"><img src="assets/reel-6.jpg" alt="Show com a banda" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Show com a banda</span></a><a class="reel" href="https://www.instagram.com/reel/DOmM4wiDnzO/" target="_blank" rel="noopener" aria-label="Assistir Reels: No estúdio"><img src="assets/reel-7.jpg" alt="No estúdio" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">No estúdio</span></a><a class="reel" href="https://www.instagram.com/reel/DedLEs2CZk7/" target="_blank" rel="noopener" aria-label="Assistir Reels: Guitarra e voz"><img src="assets/reel-8.jpg" alt="Guitarra e voz" loading="lazy" width="540" height="960"><span class="rplay"></span><span class="rt">Guitarra e voz</span></a></div>
+    <a class="btn btn-pri seguir" href="https://www.instagram.com/melyssaraphaelacantora/" target="_blank" rel="noopener">Seguir @melyssaraphaelacantora</a>
+  </div>
+</section>
+
+
 <footer id="contato">
   <div class="wrap">
     <div class="fname display">VEM COM A <span>MELYSSA</span></div>
@@ -356,6 +417,7 @@ footer .copy a{color:var(--magenta)}
 </a>
 <div id="music" title="Tocar música" role="button" tabindex="0" aria-label="Tocar ou pausar a música"><div class="bars"><i></i><i></i><i></i><i></i></div></div>
 <audio id="audio" src="assets/musica.mp3" loop preload="none"></audio>
+<script>document.getElementById('ouvirLanc').addEventListener('click',function(e){e.preventDefault();var m=document.getElementById('music');if(m)m.click();});</script>
 
 <script>
 /* ===== Loader (preload da foto do hero) ===== */
